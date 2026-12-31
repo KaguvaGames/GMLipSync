@@ -1,0 +1,58 @@
+What GMLipSync takes from others, and their licences.
+
+No code of others is in GMLipSync. Two of its scripts hold numbers and rules that a program learned; this is what it
+learned from. Nobody was recorded for GMLipSync: every voice is a computer voice.
+
+1. The CMU Pronouncing Dictionary (https://github.com/cmusphinx/cmudict)
+   scripts/GMLipSync_rules has 500 spelling rules that tools/train/letters.py learned from it. Give this text with your game:
+
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+2. The computer voices of Piper that the net in scripts/GMLipSync_weights learned from, or was tested with
+   (https://huggingface.co/rhasspy/piper-voices). GMLipSync has none of these voice models in it, only 13,000 numbers that
+   were learned from sound they made, and some short recordings for the demo and the self-test.
+
+   - "vctk" (109 English voices): made from the CSTR VCTK Corpus, by Christophe Veaux, Junichi Yamagishi and Kirsten
+     MacDonald, The Centre for Speech Technology Research, University of Edinburgh. Licence: Creative Commons
+     Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). This line is the credit it asks for;
+     the net was made from its sound, which is a change. datafiles/test/vctk.wav was spoken by it.
+   - "kristin" and "carlfm": made from recordings in the public domain (LibriVox).
+   - "joe" and "davefx": given to the public domain (CC0).
+
+3. The texts those voices read: "Alice's Adventures in Wonderland" by Lewis Carroll and "Don Quijote de la Mancha" by
+   Miguel de Cervantes, both in the public domain.
+
+4. The font of the demo only: Lora, Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic),
+   SIL Open Font License 1.1, see tools/assets/lora-OFL.txt. Games that only use the scripts don't have it.

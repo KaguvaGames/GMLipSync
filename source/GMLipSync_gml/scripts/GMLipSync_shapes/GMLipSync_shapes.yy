@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMLipSync_shapes",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMLipSync_shapes",
+  "parent":{"name":"GMLipSync","path":"folders/GMLipSync.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
