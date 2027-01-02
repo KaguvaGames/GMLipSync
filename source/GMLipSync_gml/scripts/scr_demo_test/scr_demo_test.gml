@@ -425,6 +425,12 @@ function t_wrong() {
 	lipsync_error();
 }
 
+/// A phone may refuse a shader that a computer takes
+function t_shaders() {
+	var _all = [sh_radio, sh_fish, sh_moon, sh_eggs, sh_bones], i;
+	for (i = 0; i < array_length(_all); i++) t_ok(shader_is_compiled(_all[i]), $"{shader_get_name(_all[i])} did not compile");
+}
+
 function t_speed() {
 	var _b = buffer_load("test/joe.wav"), _t, _a, _s, _live, i, _n = 0, _track;
 	_track = lipsync_make(_b);
@@ -457,9 +463,9 @@ function t_speed() {
 // ------------------------------------------------------------------ the tracks of the demo
 
 function t_make() {
-	var _files = ["moss_1", "plum_1", "moss_2", "plum_2", "moss_3", "plum_3", "moss_4", "plum_4", "luna_es"], i, _t, _f, _c, _text, k;
+	var _files = ["moss_1", "plum_1", "moss_2", "plum_2", "moss_3", "plum_3", "moss_4", "plum_4", "fish_1", "fish_2", "moon_1", "moon_2", "egg_1", "egg_2", "egg_3", "egg_4", "egg_5", "egg_6", "luna_es", "bones_1", "bones_2"], i, _t, _f, _c, _text, k;
 	for (i = 0; i < array_length(_files); i++) {
-		_t = lipsync_make_file("voice/" + _files[i] + ".wav", demo_words(_files[i]), i == 8 ? "es" : "en");
+		_t = lipsync_make_file("voice/" + _files[i] + ".wav", demo_words(_files[i]), i >= 18 ? "es" : "en");
 		lipsync_finish(_t);
 		_f = file_text_open_write("made/" + _files[i] + ".json");
 		file_text_write_string(_f, lipsync_save(_t));
@@ -467,6 +473,6 @@ function t_make() {
 		_c = lipsync_cues(_t);
 		_text = "";
 		for (k = 0; k < array_length(_c); k++) _text += _c[k].name;
-		t_log($"{_files[i]}: fits {string_format(lipsync_agreement(_t), 0, 2)}, {__lipsync_spell(demo_words(_files[i]), i == 8 ? "es" : "en")}, {_text}");
+		t_log($"{_files[i]}: fits {string_format(lipsync_agreement(_t), 0, 2)}, {__lipsync_spell(demo_words(_files[i]), i >= 18 ? "es" : "en")}, {_text}");
 	}
 }

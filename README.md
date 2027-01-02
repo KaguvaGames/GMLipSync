@@ -64,7 +64,9 @@ You can repeat it with [tools/train/compare.py](tools/train/README.md).
 
 Open `source/GMLipSync_gml/GMLipSync.yyp` and run it. The menu has the showcase (*Radio Moon*) and one small page for each part: drawings, all the sets, making a track, live sound, a crowd. Mouse, finger, or arrows and Space. It fits a phone held upright too.
 
-All voices in the demo are made by a computer. Nothing records you: the page *Live* plays a file in small pieces, as a microphone would send them.
+*More characters* has four that use the same numbers in other ways: a goldfish and the moon (3D faces), six eggs that talk in turn, and a skeleton of paper whose 2D bones hang on one another (keys 1 to 4). How a mouth becomes a face is in `demo_face` and `scripts/scr_demo_cast`.
+
+All voices in the demo are made by a computer. The new lines of these four were said by the Piper voices kristin and joe (public domain and CC0) and davefx (CC0, Spanish), then made higher or lower. Nothing records you: the page *Live* plays a file in small pieces, as a microphone would send them.
 
 ## Tested
 
@@ -72,14 +74,16 @@ The same three recordings go through a Python version of the network and through
 
 | Platform | Passed | Failed |
 |---|---|---|
-| Windows | 204 | 0 |
-| macOS (Apple M1) | 204 | 0 |
-| Linux (Ubuntu, in a virtual machine) | 204 | 0 |
-| HTML5 (Edge, no window) | 204 | 0 |
+| Windows, 2027-01-02 | 209 | 0 |
+| macOS (Apple M1), 2027-01-01 | 209 | 0 |
+| Linux (Ubuntu, in a virtual machine), 2027-01-01 | 209 | 0 |
+| HTML5 (Edge, no window), 2027-01-02 | 209 | 0 |
 | Android 15 (emulator, 64-bit ARM) | 204 | 0 |
 | iOS (simulator) | 204 | 0 |
 | A real iPhone 13 | 204 | 0 |
 | A real Pixel 9 | 204 | 0 |
+
+On 2027-01-01 five checks were added, that each shader of the demo compiled: 209 where the test was run after that.
 
 ## Never tried
 

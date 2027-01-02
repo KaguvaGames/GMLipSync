@@ -67,9 +67,8 @@ float mouth(vec3 p, float head, vec4 m, vec2 m2, float big, float bend, float li
 	vec2 wide = vec2(ab.x, max(ab.y, 0.12 * ab.x));
 	float k = length(q / wide);
 	float d = k * (k - 1.0) / max(length(q / (wide * wide)), 0.0001);
-	float x = min(abs(q.x) / ab.x, 0.999);
-	float arc = sqrt(1.0 - x * x);
-	float line = abs(q.x) < ab.x ? (abs(q.y) - ab.y * arc) / sqrt(1.0 + min(pow(ab.y / ab.x * x / arc, 2.0), 9.0)) : length(vec2(abs(q.x) - ab.x, q.y));
+	float x = min(abs(q.x) / ab.x, 1.0);
+	float line = length(vec2(max(abs(q.x) - ab.x, 0.0), q.y)) - ab.y * (1.0 - x * x);
 	d = mix(line, d, smoothstep(0.14, 0.32, ab.y / ab.x));
 	d = max(d, -ab.y);
 	float th = 0.034 * (1.0 - 0.35 * m.w) * (1.0 + 0.25 * m.z);

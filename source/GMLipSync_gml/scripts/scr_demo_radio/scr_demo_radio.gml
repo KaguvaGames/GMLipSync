@@ -9,7 +9,8 @@ function DemoRadio() constructor {
 	line = -1;
 	sound = -1;
 	bars = true;
-	sharp = obj_demo.film >= 0 ? 1.5 : 0;
+	clip = "";             // a camera of its own, for the clips
+	sharp = obj_demo.film >= 0 || obj_demo.clip != "" ? 1.5 : 0;
 	lines = [];
 	heads = [{ w: array_create(15, 0), open: 0, talk: 0, turning: 0, nod: 0, eyes: 1, blink: 1.2 }, { w: array_create(15, 0), open: 0, talk: 0, turning: 0, nod: 0, eyes: 1, blink: 2.1 }];
 	from = [0, 1.10, 3.6];
@@ -92,6 +93,15 @@ function DemoRadio() constructor {
 			from[i] = lerp(from[i], _s[i] + (i == 0 ? 0.03 * _drift : 0), _k);
 			to[i] = lerp(to[i], _s[3 + i], _k);
 		}
+		if (clip != "") {
+			// one slow ride
+			_k = clamp(at / (total - 2.2), 0, 1);
+			_s = clip == "duet" ? [-0.34, 1.12, 2.75, -0.12, 1.00, 2.60, 0.34, 1.08, 2.60, -0.10, 1.00, 2.72] : (clip == "frog" ? [0.55, 1.14, 2.45, -0.56, 1.00, 3.35, 0.10, 1.04, 2.05, -0.60, 0.99, 3.55] : [-0.60, 1.02, 2.40, 0.56, 1.04, 3.20, -0.12, 1.14, 2.00, 0.60, 1.01, 3.45]);
+			for (i = 0; i < 3; i++) from[i] = lerp(_s[i], _s[i + 6], _k);
+			to = [lerp(_s[3], _s[9], _k), lerp(_s[4], _s[10], _k), 0];
+			zoom = lerp(_s[5], _s[11], _k);
+			return;
+		}
 		zoom = lerp(zoom, _s[6] * (1 + 0.015 * _drift) * (_tall ? (_want == 0 || _want == 5 ? 0.55 : 0.68) : 1), _k);
 	};
 
@@ -135,7 +145,7 @@ function DemoRadio() constructor {
 		draw_surface_stretched(picture, 0, 0, _gw, _gh);
 		gpu_set_blendenable(true);
 		_l = line >= 0 && at < lines[line].start + lines[line].seconds + 0.15 && at >= 0 ? lines[line] : undefined;
-		if (_l != undefined) {
+		if (clip == "" && _l != undefined) {
 			_tw = min(_w, _size * 30);
 			_t = demo_text(0, 0, _l.words, _tw - _size * 2, _size * 1.15, 0, 0);
 			demo_plate((_gw - _tw) / 2, _gh - _t - _size * 3.3, _tw, _t + _size * 2.5, #0b0a12, 0.72);

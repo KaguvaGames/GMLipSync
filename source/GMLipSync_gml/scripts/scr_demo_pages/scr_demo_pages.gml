@@ -3,6 +3,7 @@
 function demo_pages() {
 	return [
 		{ name: "Radio Moon", about: "The showcase: two puppets talk, and their lips, teeth and tongues follow the voice", make: function() { return new DemoRadio(); } },
+		{ name: "More characters", about: "A fish, the moon, six eggs, and a 2D skeleton of paper that speaks Spanish", make: function() { return new DemoCast(); } },
 		{ name: "Drawings", about: "One picture at a time, as in a cartoon: 9 mouths, and the list of what comes when", make: function() { return new DemoCartoon(); } },
 		{ name: "All the sets", about: "15 sounds, 9 or 10 drawings, 5 vowels, or the 17 shapes of a 3D face", make: function() { return new DemoSets(); } },
 		{ name: "Make a track", about: "From a WAV file to a track, a little in each step, with and without the text", make: function() { return new DemoMake(); } },

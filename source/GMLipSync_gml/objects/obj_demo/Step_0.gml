@@ -1,5 +1,9 @@
 dt = min(delta_time / 1000000, 0.1);
 if (film >= 0) dt = 1 / 30;
+if (clip != "") {
+	page.step(1 / 60);
+	exit;
+}
 clock += dt;
 
 // the picture always has the size of the window

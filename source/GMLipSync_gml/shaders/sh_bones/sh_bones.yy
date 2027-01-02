@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_bones",
+  "name":"sh_bones",
+  "parent":{"name":"Shaders","path":"folders/Demo/Shaders.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

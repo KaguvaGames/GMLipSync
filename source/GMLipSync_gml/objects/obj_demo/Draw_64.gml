@@ -23,6 +23,11 @@ if (page == undefined) {
 	exit;
 }
 
+if (clip != "") {
+	page.draw(0, 0, 1920, 1080, 30);
+	demo_clip_draw();
+	exit;
+}
 page.draw(_pad, _bar, _w - _pad * 2, _h - _bar - _pad, _size);
 if (film >= 0) {
 	demo_film_draw();

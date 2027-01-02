@@ -71,7 +71,16 @@ function demo_voice(_file) {
 	var _b = buffer_load("voice/" + _file + ".wav"), _w = __lipsync_wav(_b), _f = buffer_create(_w.bytes, buffer_fixed, 2);
 	buffer_copy(_b, _w.offset, _w.bytes, _f, 0);
 	buffer_delete(_b);
-	_all[$ _file] = { buffer: _f, rate: _w.rate, seconds: _w.bytes / 2 / _w.rate, sound: audio_create_buffer_sound(_f, buffer_s16, _w.rate, 0, _w.bytes, audio_mono) };
+	var _sound;
+	if (os_browser == browser_not_a_browser) _sound = audio_create_buffer_sound(_f, buffer_s16, _w.rate, 0, _w.bytes, audio_mono);
+	else {
+		// GameMaker's web player reads 16-bit samples wrongly (moved down by 1, so the lower half is cut off). With 8 bits it is right
+		var _n = _w.bytes div 2, _g = buffer_create(_n, buffer_fixed, 1);
+		for (var _i = 0; _i < _n; _i++) buffer_poke(_g, _i, buffer_u8, clamp(round(buffer_peek(_f, _i * 2, buffer_s16) / 256) + 128, 0, 255));
+		_sound = audio_create_buffer_sound(_g, buffer_u8, _w.rate, 0, _n, audio_mono);
+		buffer_delete(_g);
+	}
+	_all[$ _file] = { buffer: _f, rate: _w.rate, seconds: _w.bytes / 2 / _w.rate, sound: _sound };
 	return _all[$ _file];
 }
 
@@ -86,6 +95,18 @@ function demo_words(_file) {
 		case "plum_3": return "Then your lips meet, every time. Beautiful!";
 		case "moss_4": return "Wow! Fish, shoes, moon!";
 		case "plum_4": return "Stay with us. We will be back after the music.";
+		case "fish_1": return "Hello up there! Welcome to my bowl.";
+		case "fish_2": return "Bubble, bubble, bubble! More food, please!";
+		case "moon_1": return "Good evening, little world. I am the moon.";
+		case "moon_2": return "Close your eyes, and dream of home.";
+		case "egg_1": return "Good morning, everybody!";
+		case "egg_2": return "Is it breakfast?";
+		case "egg_3": return "Nobody move!";
+		case "egg_4": return "I am not a boiled egg.";
+		case "egg_5": return "Oh, I feel funny.";
+		case "egg_6": return "Mama?";
+		case "bones_1": return "¡Buenas noches, amigos! Bailamos, cantamos, ¡y bebemos chocolate!";
+		case "bones_2": return "¡Viva la fiesta!";
 	}
 	return "Buenas noches, amigos. La boca se mueve con la voz, en cualquier idioma.";
 }
@@ -100,7 +121,7 @@ function demo_track(_file) {
 /// Plays a voice of the demo. In the self-test and the film nothing is heard
 function demo_play(_file) {
 	audio_stop_all();
-	if (obj_demo.film >= 0 || obj_demo.shot_at >= 0) return -1;
+	if (obj_demo.film >= 0 || obj_demo.clip != "" || obj_demo.shot_at >= 0) return -1;
 	return audio_play_sound(demo_voice(_file).sound, 1, false);
 }
 

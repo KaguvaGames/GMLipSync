@@ -13,6 +13,9 @@ if (demo_switch("autotest") != "") {
 	exit;
 }
 pages = demo_pages();
+clip = demo_switch("clip");                       // one scene as pictures: see demo_clip_start
+clip_nr = 0;
+clip_every = 0;
 page = undefined;
 marked = 0;
 film = demo_switch("show") != "" ? 0 : -1;       // the film for the README: every frame is saved as a picture
@@ -29,6 +32,7 @@ close = function() {
 	page = undefined;
 };
 
+if (clip != "") demo_clip_start();
 if (film >= 0) {
 	random_set_seed(3);
 	demo_film_start();
